@@ -11,6 +11,5 @@ Accept: application/json
     "tdp": 140,
     "release_year": 2021,
     "ram": 16,
-    "architecture": "haswell",
     "cpu_make": "intel"
 }
