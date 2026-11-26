@@ -1,0 +1,39 @@
+name: CI
+
+# Runs the tests on every push to main, or manually with "Run workflow".
+# Locally the same tests run with: pytest --verbose (see the README).
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+        with:
+          # the power model (cloud-energy-model) and its training data (spec-power-data) are git submodules
+          submodules: recursive
+
+      - name: Set up Python 3.14
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+          cache: pip
+
+      - name: Install Dependencies
+        run: pip install -r requirements.txt
+
+      - name: Test
+        run: pytest --verbose
